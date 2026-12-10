@@ -119,6 +119,15 @@
         .pricing-card.promo { border: 2px solid var(--color-primary); position: relative; }
         .promo-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--color-secondary); color: var(--color-white); padding: 5px 15px; border-radius: 50px; font-size: 0.9rem; font-weight: bold; }
 
+        .steps-section { padding: var(--spacing-xl) 0; }
+        .steps-grid { display: grid; gap: var(--spacing-lg); grid-template-columns: 1fr; counter-reset: step; }
+        .step-card { background-color: var(--color-light-gray); border: 1px solid var(--color-border); border-radius: var(--border-radius-soft); padding: var(--spacing-lg); position: relative; }
+        .step-number { width: 44px; height: 44px; border-radius: 50%; background-color: var(--color-primary); color: var(--color-white); font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md); }
+        .step-card h3 { font-family: var(--font-primary); color: var(--color-secondary); font-size: 1.3rem; margin-bottom: var(--spacing-sm); }
+        .steps-cta { text-align: center; margin-top: var(--spacing-lg); }
+        @media (min-width: 768px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 992px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
+
         .faq-section { padding: var(--spacing-xl) 0; }
         .faq-wrapper { max-width: 820px; margin: 0 auto; }
         .faq-group-title { font-family: var(--font-primary); color: var(--color-secondary); font-size: 1.3rem; margin: var(--spacing-lg) 0 var(--spacing-md); }
@@ -174,6 +183,21 @@
         .main-nav-mobile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-lg); position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background-color: var(--color-background); transform: translateX(100%); transition: transform 0.3s ease-in-out; z-index: 99; }
         .main-nav-mobile.active { transform: translateX(0); }
         .main-nav-mobile a { font-size: 1.5rem; font-weight: bold; color: var(--color-secondary); }
+        .nav-dropdown { position: relative; margin-left: var(--spacing-md); margin-right: var(--spacing-md); }
+        .nav-dropdown-toggle { font: inherit; font-weight: 600; font-size: 0.95rem; padding: 8px 16px; white-space: nowrap; }
+        .nav-dropdown-menu { display: none; position: absolute; top: 100%; right: 0; padding-top: 8px; min-width: 190px; }
+        .nav-dropdown-menu-inner { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--border-radius-sharp); box-shadow: var(--shadow); padding: var(--spacing-sm) 0; display: flex; flex-direction: column; }
+        .nav-dropdown-menu a { margin: 0; padding: 10px var(--spacing-md); white-space: nowrap; }
+        .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { display: block; }
+        .main-nav-mobile .nav-dropdown { margin: 0; display: flex; flex-direction: column; align-items: center; }
+        .main-nav-mobile .nav-dropdown-toggle { display: none; }
+        .main-nav-mobile .nav-dropdown-menu { display: block; position: static; padding: 0; }
+        .main-nav-mobile .nav-dropdown-menu-inner { background: none; border: none; box-shadow: none; padding: 0; gap: var(--spacing-lg); align-items: center; }
+        .main-nav-mobile .nav-dropdown-menu a { padding: 0; }
+        @media (min-width: 768px) and (max-width: 1199px) {
+          .main-nav { display: none; }
+          .menu-toggle-btn { display: block; }
+        }
     </style>
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript" >
@@ -213,11 +237,12 @@
           <img src="images/logo.svg" alt="Fruška Iskra Logo">
         </a>
         <nav class="main-nav">
-          <a href="#philosophy">Naš pristup</a>
+          <a href="#philosophy">Pristup</a>
           <a href="#program">Program</a>
-          <a href="blog-sr/">Blog</a>
-          <a href="#team">Tim</a>
+          <a href="#admission">Upis</a>
           <a href="#pricing">Cene</a>
+          <a href="#faq">Pitanja</a>
+          <a href="blog-sr/">Blog</a>
           <a href="teens_sr.html" class="btn btn-secondary" style="padding: 8px 16px; margin-left: 20px;">Iskra teens</a>
         </nav>
         <div class="header-right">
@@ -336,6 +361,37 @@
                         </div>
                         <p>Izvorni govornik srpskog jezika. Pomaže deci da savladaju jezik i lako se integrišu u lokalnu kulturu.</p>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="admission" class="steps-section">
+            <div class="container">
+                <h2 class="section-title">Kako se upisati</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Upoznavanje</h3>
+                        <p>Pišite nam i dogovorićemo sastanak. Pokazaćemo vam školu, ispričati kako izgleda dan i odgovoriti na vaša pitanja.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Probni dan</h3>
+                        <p>Dete provodi dan u grupi i upoznaje pedagoge, decu i materijale.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Probni period</h3>
+                        <p>Ako vam se dopadne, možete uzeti probni period, od nedelju dana do mesec dana.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Ugovor</h3>
+                        <p>Ako odlučite da ostanete, zaključujemo ugovor za tekuću školsku godinu.</p>
+                    </div>
+                </div>
+                <div class="steps-cta">
+                    <a href="#contacts" class="btn btn-primary">Zakažite sastanak</a>
                 </div>
             </div>
         </section>
