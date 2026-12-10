@@ -195,6 +195,21 @@
         .main-nav-mobile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-lg); position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background-color: var(--color-background); transform: translateX(100%); transition: transform 0.3s ease-in-out; z-index: 99; }
         .main-nav-mobile.active { transform: translateX(0); }
         .main-nav-mobile a { font-size: 1.5rem; font-weight: bold; color: var(--color-secondary); }
+        .nav-dropdown { position: relative; margin-left: var(--spacing-md); margin-right: var(--spacing-md); }
+        .nav-dropdown-toggle { font: inherit; font-weight: 600; font-size: 0.95rem; padding: 8px 16px; white-space: nowrap; }
+        .nav-dropdown-menu { display: none; position: absolute; top: 100%; right: 0; padding-top: 8px; min-width: 190px; }
+        .nav-dropdown-menu-inner { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--border-radius-sharp); box-shadow: var(--shadow); padding: var(--spacing-sm) 0; display: flex; flex-direction: column; }
+        .nav-dropdown-menu a { margin: 0; padding: 10px var(--spacing-md); white-space: nowrap; }
+        .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu { display: block; }
+        .main-nav-mobile .nav-dropdown { margin: 0; display: flex; flex-direction: column; align-items: center; }
+        .main-nav-mobile .nav-dropdown-toggle { display: none; }
+        .main-nav-mobile .nav-dropdown-menu { display: block; position: static; padding: 0; }
+        .main-nav-mobile .nav-dropdown-menu-inner { background: none; border: none; box-shadow: none; padding: 0; gap: var(--spacing-lg); align-items: center; }
+        .main-nav-mobile .nav-dropdown-menu a { padding: 0; }
+        @media (min-width: 768px) and (max-width: 1199px) {
+          .main-nav { display: none; }
+          .menu-toggle-btn { display: block; }
+        }
     </style>
 </head>
 
@@ -206,13 +221,19 @@
           <img src="images/logo.svg" alt="Логотип Фрушка Искра">
         </a>
         <nav class="main-nav">
-          <a href="#philosophy">Наш подход</a>
+          <a href="#philosophy">Подход</a>
           <a href="#program">Программа</a>
-          <a href="blog/">Блог</a><!-- ← ИЗМЕНЕНО: была ссылка # -->
-          <a href="#team">Команда</a>
+          <a href="#admission">Поступление</a>
           <a href="#pricing">Стоимость</a>
-          <a href="startup-game.html" class="btn btn-secondary" style="padding: 8px 16px; margin-left: 20px;">Стартап-игра</a>
-          <a href="teens.html" class="btn btn-secondary" style="padding: 8px 16px; margin-left: 12px;">Искра teens</a>
+          <a href="#faq">Вопросы</a>
+          <a href="blog/">Блог</a>
+          <div class="nav-dropdown">
+            <button type="button" class="btn btn-secondary nav-dropdown-toggle">Подросткам ▾</button>
+            <div class="nav-dropdown-menu"><div class="nav-dropdown-menu-inner">
+              <a href="teens.html">Искра teens</a>
+              <a href="startup-game.html">Стартап-игра</a>
+            </div></div>
+          </div>
         </nav>
         <div class="header-right">
             <div class="lang-switcher">
@@ -579,6 +600,12 @@
                     }
                 });
             }
+        });
+        document.addEventListener('click', function (e) {
+            var dd = document.querySelector('.main-nav .nav-dropdown');
+            if (!dd) return;
+            if (e.target.closest('.main-nav .nav-dropdown-toggle')) { dd.classList.toggle('open'); }
+            else if (!e.target.closest('.main-nav .nav-dropdown')) { dd.classList.remove('open'); }
         });
     </script>
 </body>
