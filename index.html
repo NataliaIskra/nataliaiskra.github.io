@@ -141,10 +141,12 @@
         @media (min-width: 768px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 992px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
 
-        .map-wrapper { margin-top: var(--spacing-lg); border-radius: var(--border-radius-soft); overflow: hidden; border: 1px solid var(--color-border); }
-        .map-wrapper iframe { display: block; width: 100%; height: 380px; border: 0; }
-        .map-link { text-align: center; margin-top: var(--spacing-sm); font-size: 0.95rem; }
+        .cta-map { margin-top: var(--spacing-lg); border-radius: var(--border-radius-sharp); overflow: hidden; border: 1px solid var(--color-border); }
+        .cta-map iframe { display: block; width: 100%; height: 260px; border: 0; }
+        .map-link { margin-top: var(--spacing-sm); font-size: 0.9rem; }
         .map-link a { color: var(--color-primary); font-weight: 600; }
+        .cta-content .map-link { margin: var(--spacing-sm) 0 0; max-width: none; }
+        @media (min-width: 768px) { .cta-content .map-link { text-align: left; } .cta-buttons { justify-content: flex-start !important; } }
 
         .faq-section { padding: var(--spacing-xl) 0; }
         .faq-wrapper { max-width: 820px; margin: 0 auto; }
@@ -535,20 +537,18 @@
               <div class="cta-content">
                 <h2 class="section-title">Приходите знакомиться!</h2>
                 <p>Мы находимся в Нови Саде по адресу: Трг 1. Маја 4. Свяжитесь с нами, чтобы задать вопросы или договориться о встрече.</p>
-                 <div style="display: flex; justify-content: center; align-items: center; gap: var(--spacing-lg); margin-top: 16px;">
+                 <div class="cta-buttons" style="display: flex; justify-content: center; align-items: center; gap: var(--spacing-lg); margin-top: 16px;">
                     <a href="https://t.me/fruiskra" target="_blank" class="btn btn-primary" style="background-color: #27A7E7; border-color: #27A7E7;"><i class="fi fi-brands-telegram" style="margin-right: 8px;"></i> Телеграм</a>
                     <a href="https://www.instagram.com/iskra_montessori_ns/" target="_blank" class="btn btn-primary" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%); border: none;"><i class="fi fi-brands-instagram" style="margin-right: 8px;"></i> Instagram</a>
                   </div>
+                <div class="cta-map">
+                  <iframe src="https://maps.google.com/maps?q=Trg%201.%20maja%204%2C%20Novi%20Sad%2C%20Serbia&hl=ru&z=16&output=embed" title="Карта: Трг 1. Маја 4, Нови Сад" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
+                <p class="map-link"><a href="https://www.google.com/maps/search/?api=1&query=Trg%201.%20maja%204%2C%20Novi%20Sad%2C%20Serbia" target="_blank">Открыть в Google Maps</a></p>
               </div>
               <div class="cta-image-desktop">
                 <img src="images/main5.jpg" alt="Здание школы Фрушка Искра">
               </div>
-            </div>
-            <div class="container">
-              <div class="map-wrapper">
-                <iframe src="https://maps.google.com/maps?q=Trg%201.%20maja%204%2C%20Novi%20Sad%2C%20Serbia&hl=ru&z=16&output=embed" title="Карта: Трг 1. Маја 4, Нови Сад" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-              </div>
-              <p class="map-link"><a href="https://www.google.com/maps/search/?api=1&query=Trg%201.%20maja%204%2C%20Novi%20Sad%2C%20Serbia" target="_blank">Открыть в Google Maps</a></p>
             </div>
         </section>
     </main>
