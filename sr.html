@@ -119,6 +119,19 @@
         .pricing-card.promo { border: 2px solid var(--color-primary); position: relative; }
         .promo-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--color-secondary); color: var(--color-white); padding: 5px 15px; border-radius: 50px; font-size: 0.9rem; font-weight: bold; }
 
+        .faq-section { padding: var(--spacing-xl) 0; }
+        .faq-wrapper { max-width: 820px; margin: 0 auto; }
+        .faq-group-title { font-family: var(--font-primary); color: var(--color-secondary); font-size: 1.3rem; margin: var(--spacing-lg) 0 var(--spacing-md); }
+        .faq-group-title:first-child { margin-top: 0; }
+        .faq-item { background-color: var(--color-light-gray); border: 1px solid var(--color-border); border-radius: var(--border-radius-sharp); margin-bottom: var(--spacing-sm); }
+        .faq-item summary { cursor: pointer; list-style: none; padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md) var(--spacing-md); font-weight: 700; position: relative; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: '+'; position: absolute; right: var(--spacing-md); top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--color-primary); font-weight: 700; }
+        .faq-item[open] summary::after { content: '\2212'; }
+        .faq-item summary:hover { color: var(--color-secondary); }
+        .faq-answer { padding: 0 var(--spacing-md) var(--spacing-md); }
+        .faq-answer p + p { margin-top: var(--spacing-sm); }
+
         /* Футер */
         .main-footer { background: var(--color-light-gray); border-top: 1px solid var(--color-border); }
         .footer-container { display: grid; grid-template-columns: 1fr; gap: var(--spacing-lg); padding: var(--spacing-lg) 0; }
@@ -284,7 +297,7 @@
                         <li><b>9:00-12:00</b> - Jutarnji radni ciklus</li>
                         <li><b>12:00-14:00</b> - Ručak, šetnja, slobodna igra</li>
                         <li><b>14:00-16:00</b> - Projektni rad, kreativne aktivnosti</li>
-                        <li><b>16:00-16:30</b> - Završetak dana, užina</li>
+                        <li><b>16:00-16:30</b> - Užina, deca odlaze kućama</li>
                       </ul>
                    </div>
                 </div>
@@ -354,6 +367,115 @@
                 <br><strong>Obroci:</strong> 100€/mes.<br>
                 10% popusta za drugo i svako sledeće dete iz porodice.
               </p>
+          </div>
+        </section>
+        
+        <section id="faq" class="faq-section">
+          <div class="container">
+            <h2 class="section-title">Česta pitanja</h2>
+            <div class="faq-wrapper">
+
+              <h3 class="faq-group-title">Dokumenta i status</h3>
+
+              <details class="faq-item">
+                <summary>Koja dokumenta će dete dobiti?</summary>
+                <div class="faq-answer">
+                  <p>Dete polaže ispite i dobija dokumenta ruskog ili američkog tipa, po izboru porodice. Ona potvrđuju završene razrede, tako da dete u svakom trenutku može da nastavi školovanje u drugoj školi u Srbiji, Rusiji ili nekoj drugoj zemlji.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Kako škola zvanično radi?</summary>
+                <div class="faq-answer">
+                  <p>Pravno smo centar za podršku porodičnom obrazovanju. Za roditelje to znači da je dete upisano u akreditovanu onlajn školu, rusku ili američku, i tamo polaže ispite. A uči svakog dana kod nas: ceo dan, u učionici, sa pedagozima i po programu.</p>
+                  <p>Ovaj format nam daje slobodu da radimo po Montesori metodi, a detetu daje zvanična dokumenta o obrazovanju.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Da li će dete kasnije moći da pređe u redovnu školu?</summary>
+                <div class="faq-answer">
+                  <p>Naravno. Već imamo takvo iskustvo. Neki naši učenici su prelazili sa porodičnog obrazovanja u redovnu školu. A nekoliko bivših učenika se sa porodicama preselilo u druge zemlje i tamo upisalo redovne škole.</p>
+                </div>
+              </details>
+
+              <h3 class="faq-group-title">Učenje</h3>
+
+              <details class="faq-item">
+                <summary>Kako znate da dete uči ako nema ocena?</summary>
+                <div class="faq-answer">
+                  <p>Pedagog svakog dana posmatra decu i vodi beleške o svakom detetu: šta je već savladalo, na čemu sada radi i gde mu je potrebna pomoć. Zato uvek znamo u kojoj je fazi programa dete i redovno o tome obaveštavamo roditelje. A ispiti u onlajn školi pružaju nezavisnu proveru znanja.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Zašto su u istoj grupi deca od 6 do 12 godina?</summary>
+                <div class="faq-answer">
+                  <p>Mlađi se ugledaju na starije, a stariji uče da objašnjavaju i postaju mentori. Svako dete prolazi kroz program sopstvenim tempom, pa mu uzrast drugara iz grupe ne smeta.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Na kom jeziku se odvija nastava?</summary>
+                <div class="faq-answer">
+                  <p>Glavni pedagog govori ruski, a pored dece je ceo dan asistent koji govori srpski. Osim toga, deca imaju posebne časove srpskog i engleskog jezika.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Dete je naviklo na časove i ocene. Da li će se snaći kada treba samo da bira aktivnosti?</summary>
+                <div class="faq-answer">
+                  <p>Sloboda izbora kod nas ne znači «radi šta hoćeš». Pedagog zna gde se svako dete trenutno nalazi, pokazuje mu nove materijale i pomaže mu da izabere čime će se baviti. U početku deca koja dolaze iz redovne škole očekuju da im se kaže šta da rade, i to je normalno. Pedagog ih vodi dok ne nauče da biraju sama.</p>
+                </div>
+              </details>
+
+              <h3 class="faq-group-title">Organizacija</h3>
+
+              <details class="faq-item">
+                <summary>Kada počinje i završava se dan?</summary>
+                <div class="faq-answer">
+                  <p>Decu dočekujemo od 8:30. Program se završava u 16:00, a dete možete preuzeti do 16:30. Ceo raspored je u odeljku <a href="#program" style="color: var(--color-primary); font-weight: 600;">«Program»</a>.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Kako je organizovana ishrana?</summary>
+                <div class="faq-answer">
+                  <p>Ručak i užinu naručujemo od naših partnera, to košta oko 100€ mesečno, u zavisnosti od broja nastavnih dana u mesecu. Ako iz bilo kog razloga meni ne odgovara vašem detetu, možete da ne plaćate ishranu i da donosite hranu od kuće.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Koliko dece ima u grupi?</summary>
+                <div class="faq-answer">
+                  <p>U grupi je do 20 dece.</p>
+                </div>
+              </details>
+
+              <h3 class="faq-group-title">Upis i plaćanje</h3>
+
+              <details class="faq-item">
+                <summary>Da li možemo da dođemo na probni dan?</summary>
+                <div class="faq-answer">
+                  <p>Da. A posle probnog dana možete uzeti i probni period, od nedelju dana do mesec dana, da biste u miru upoznali našu metodiku. Probni period se plaća, ali se godišnja upisnina plaća i ugovor na godinu dana potpisuje tek ako odlučite da ostanete kod nas.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Da li je moguć upis usred godine?</summary>
+                <div class="faq-answer">
+                  <p>Da, upis je moguć u bilo kom trenutku, ako u grupi ima slobodnih mesta.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Kako funkcioniše plaćanje?</summary>
+                <div class="faq-answer">
+                  <p>Plaćanje je mesečno, po ugovoru. Postoji godišnja upisnina. Za drugo i svako sledeće dete iz porodice popust je 10%.</p>
+                </div>
+              </details>
+
+            </div>
           </div>
         </section>
         
