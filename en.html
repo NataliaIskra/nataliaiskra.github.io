@@ -146,6 +146,16 @@
         .cta-map iframe { display: block; width: 100%; height: 260px; border: 0; }
         @media (min-width: 768px) { .cta-buttons { justify-content: flex-start !important; } }
 
+        .gallery-section { padding: var(--spacing-xl) 0; }
+        .gallery-wrap { position: relative; }
+        .gallery-track { display: flex; gap: var(--spacing-md); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: var(--spacing-sm); scrollbar-width: none; }
+        .gallery-track::-webkit-scrollbar { display: none; }
+        .gallery-track img { flex: 0 0 80%; min-width: 0; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--border-radius-soft); scroll-snap-align: start; }
+        .gallery-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--color-border); background: rgba(255,255,255,0.9); color: var(--color-secondary); font-size: 1.4rem; cursor: pointer; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; }
+        .gallery-btn.prev { left: -8px; }
+        .gallery-btn.next { right: -8px; }
+        @media (min-width: 768px) { .gallery-track img { flex-basis: calc((100% - 2 * var(--spacing-md)) / 3); } .gallery-btn.prev { left: -22px; } .gallery-btn.next { right: -22px; } }
+
         .faq-section { padding: var(--spacing-xl) 0; }
         .faq-wrapper { max-width: 820px; margin: 0 auto; }
         .faq-group-title { font-family: var(--font-primary); color: var(--color-secondary); font-size: 1.3rem; margin: var(--spacing-lg) 0 var(--spacing-md); }
@@ -343,6 +353,25 @@
                         <li><b>16:00-16:30</b> - Afternoon snack, children head home</li>
                       </ul>
                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery-section">
+            <div class="container">
+                <h2 class="section-title">School Life</h2>
+                <div class="gallery-wrap">
+                    <div class="gallery-track">
+                    <img src="images/school-1.jpg" alt="Children writing at a table with a teacher" loading="lazy">
+                    <img src="images/school-2.jpg" alt="A student working with Montessori bead material" loading="lazy">
+                    <img src="images/school-3.jpg" alt="Children studying the structure of fruits" loading="lazy">
+                    <img src="images/school-4.jpg" alt="A theatre class" loading="lazy">
+                    <img src="images/school-5.jpg" alt="Children working with the golden bead material" loading="lazy">
+                    <img src="images/school-6.jpg" alt="Children working at a shared table" loading="lazy">
+                    <img src="images/school-7.jpg" alt="A circle session with teenagers" loading="lazy">
+                    </div>
+                    <button type="button" class="gallery-btn prev" aria-label="Previous">&#8249;</button>
+                    <button type="button" class="gallery-btn next" aria-label="Next">&#8250;</button>
                 </div>
             </div>
         </section>
@@ -648,6 +677,11 @@
                     }
                 });
             }
+        });
+        document.querySelectorAll('.gallery-wrap').forEach(function (w) {
+            var t = w.querySelector('.gallery-track');
+            w.querySelector('.gallery-btn.prev').addEventListener('click', function () { t.scrollBy({ left: -t.clientWidth * 0.8, behavior: 'smooth' }); });
+            w.querySelector('.gallery-btn.next').addEventListener('click', function () { t.scrollBy({ left: t.clientWidth * 0.8, behavior: 'smooth' }); });
         });
     </script>
 </body>
