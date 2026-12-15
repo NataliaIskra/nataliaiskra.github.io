@@ -169,6 +169,14 @@
         .gallery-btn.next { right: -8px; }
         @media (min-width: 768px) { .gallery-track img { flex-basis: calc((100% - 2 * var(--spacing-md)) / 3); } .gallery-btn.prev { left: -22px; } .gallery-btn.next { right: -22px; } }
 
+        .reviews-section { padding: var(--spacing-xl) 0; background-color: var(--color-light-gray); }
+        .reviews-grid { display: grid; gap: var(--spacing-lg); grid-template-columns: 1fr; }
+        .review-card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--border-radius-soft); padding: var(--spacing-lg); position: relative; display: flex; flex-direction: column; }
+        .review-card::before { content: '\201C'; font-family: var(--font-primary); font-size: 4rem; line-height: 1; color: var(--color-primary); opacity: 0.35; position: absolute; top: 12px; left: 20px; }
+        .review-card p { margin-top: var(--spacing-md); flex-grow: 1; }
+        .review-author { margin-top: var(--spacing-md); font-family: var(--font-primary); font-weight: 700; color: var(--color-secondary); }
+        @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+
         .faq-section { padding: var(--spacing-xl) 0; }
         .faq-wrapper { max-width: 820px; margin: 0 auto; }
         .faq-group-title { font-family: var(--font-primary); color: var(--color-secondary); font-size: 1.3rem; margin: var(--spacing-lg) 0 var(--spacing-md); }
@@ -421,6 +429,30 @@
                         </div>
                         <p>Эмоционально-фокусированный терапевт, более 20 лет работает с детьми и родителями. Помогает детям, педагогам и родителям школы, ведет группу поддержки для родителей. Автор книги «Спокойное родительство», мама пятерых детей.</p>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <h2 class="section-title">Отзывы родителей</h2>
+                <div class="reviews-grid">
+                    <blockquote class="review-card">
+                        <p>Огромная благодарность всем учителям школы «Искра»! Потерянную сыном мотивацию за полгода обучения в сербской гос школе не только восстановили, но и приумножили. ... Очень ценно, что учителя не отстранены, а по-настоящему вовлечены в процесс и отношения с детьми. Что ребёнка постепенно учат самому распоряжаться своим временем, брать ответственность, быть самостоятельным, но без давления и страха ошибиться. ... Это место правильное и теплое для детей!</p>
+                        <div class="review-author">Алина, мама ученика</div>
+                    </blockquote>
+                    <blockquote class="review-card">
+                        <p>Варя неплохо влилась в учебу на английском, чему мы очень рады. ... Варя делится, что материал по математике она уже проходила в школе Фрушка Искра, и даже более сложные темы. ... Спасибо вам за такую мощную базу, а главное, за позитивный образ школьной жизни.</p>
+                        <div class="review-author">Мама Вари</div>
+                    </blockquote>
+                    <blockquote class="review-card">
+                        <p>С сентября Гриша пошел во второй класс в частную школу... мы первоначально рассчитывали на второй. Собеседование в двух школах подтвердило наши ожидания. ... В целом школой мы довольны, хотя такого прекрасного коллектива детей и родителей, как в нашей Фрушке-Искре, тут не наблюдается. ... Гриша часто вспоминает ребят и школу... Передает всем привет!</p>
+                        <div class="review-author">Мама Гриши, семья переехала в другую страну</div>
+                    </blockquote>
+                    <blockquote class="review-card">
+                        <p>Люблю Искру за то, что ребёнок получает в школе комплексные, связанные между собой знания и навыки. Обучение построено с пониманием того, как детский мозг воспринимает информацию. Ребёнок получает знания через интерес, а не через боль и страдания, как это у нас было в классической системе. Для меня особенно ценно то, что школа даёт не только академические знания, но и учит как выстраивать взаимоотношения, решать конфликты, помогать друг другу.</p>
+                        <div class="review-author">Ольга, мама Кузи</div>
+                    </blockquote>
                 </div>
             </div>
         </section>
